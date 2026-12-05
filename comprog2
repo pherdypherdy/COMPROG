@@ -1,0 +1,73 @@
+#include <stdio.h>
+
+int main(void)
+{
+    int n, c, qty, withDiscount = 0;
+    double price, subtotal, rate, discount, due, total = 0.0;
+
+    /* Input number of customers (must be positive) */
+    for (;;) {
+        printf("Number of customers: ");
+        scanf("%d", &n);
+        if (n > 0)
+            break;
+        printf("Error: enter a positive number.\n");
+    }
+
+    /* Process each customer */
+    for (c = 1; c <= n; c++) {
+        printf("\nCustomer %d:\n", c);
+        subtotal = 0.0;
+
+        /* Item loop: runs until the price entered is 0 */
+        for (;;) {
+
+            /* Input price (negative prices are rejected) */
+            for (;;) {
+                printf("Price: ");
+                scanf("%lf", &price);
+                if (price >= 0)
+                    break;
+                printf("Error: price cannot be negative.\n");
+            }
+
+            if (price == 0)          /* 0 ends this customer's purchases */
+                break;               /* no quantity is asked */
+
+            /* Input quantity (must be a positive whole number) */
+            for (;;) {
+                printf("Quantity: ");
+                scanf("%d", &qty);
+                if (qty > 0)
+                    break;
+                printf("Error: quantity must be a positive whole number.\n");
+            }
+
+            subtotal += price * qty;
+        }
+
+        /* Discount tiers */
+        if (subtotal >= 2000.00)
+            rate = 0.10;
+        else if (subtotal >= 1000.00)
+            rate = 0.05;
+        else
+            rate = 0.0;
+
+        discount = subtotal * rate;
+        due = subtotal - discount;
+        total += due;
+
+        if (discount > 0)
+            withDiscount++;
+
+        printf("Subtotal: PHP %.2f\n", subtotal);
+        printf("Discount: PHP %.2f\n", discount);
+        printf("Amount due: PHP %.2f\n", due);
+    }
+
+    printf("\nTotal sales: PHP %.2f\n", total);
+    printf("Customers with discount: %d\n", withDiscount);
+
+    return 0;
+}
