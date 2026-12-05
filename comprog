@@ -1,0 +1,65 @@
+#include <stdio.h>
+
+int main(void)
+{
+    int n, i, prev, curr, kwh, over1500 = 0;
+    double bill, total = 0.0;
+
+    /* Input number of households (must be positive) */
+    for (;;) {
+        printf("Enter number of households: ");
+        scanf("%d", &n);
+        if (n > 0)
+            break;
+        printf("Error: enter a positive number.\n");
+    }
+
+    int    consumption[n];   /* kWh of each household */
+    double bills[n];         /* bill of each household */
+
+    /* Process each household */
+    for (i = 0; i < n; i++) {
+        printf("\nHousehold %d\n", i + 1);
+
+        /* Input readings (consumption must be zero or positive) */
+        for (;;) {
+            printf("Previous meter reading: ");
+            scanf("%d", &prev);
+            printf("Current meter reading: ");
+            scanf("%d", &curr);
+
+            kwh = curr - prev;
+            if (prev >= 0 && kwh >= 0)
+                break;
+            printf("Error: current reading must not be less than previous.\n");
+        }
+
+        /* Progressive rates */
+        if (kwh <= 100)
+            bill = kwh * 5.00;
+        else if (kwh <= 200)
+            bill = 500.00 + (kwh - 100) * 7.00;
+        else
+            bill = 1200.00 + (kwh - 200) * 10.00;
+
+        bill += 50.00;                 /* service fee */
+
+        consumption[i] = kwh;
+        bills[i] = bill;
+        total += bill;
+
+        if (bill > 1500.00)
+            over1500++;
+    }
+
+    /* Display summary */
+    printf("\nSummary\n\n");
+    printf("%-12s%-20s%-15s\n", "Household", "Consumption (kWh)", "Total Bill (PHP)");
+    for (i = 0; i < n; i++)
+        printf("%-12d%-20d%-15.2f\n", i + 1, consumption[i], bills[i]);
+
+    printf("\nTotal amount billed: PHP %.2f\n", total);
+    printf("Households with bills above PHP 1500.00: %d\n", over1500);
+
+    return 0;
+}
